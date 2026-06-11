@@ -274,6 +274,12 @@
 											"value": "10",
 											"description": "Default: 100 \nAvailable: max 500\n",
 											"disabled": true
+										},
+										{
+											"key": "sort",
+											"value": "{\"sort[title]\":\"desc\"}",
+											"description": "Sort offers. Sample sort[id]=asc, sort[title]=desc. You can sort offers by one of (id, title, cr, epc)",
+											"disabled": true
 										}
 									]
 								},
@@ -366,6 +372,12 @@
 											"key": "limit",
 											"value": "10",
 											"description": "Default: 100 \nAvailable: max 500",
+											"disabled": true
+										},
+										{
+											"key": "sort",
+											"value": "{\"sort[id]\":\"asc\"}",
+											"description": "Sort offers. Sample sort[id]=asc, sort[title]=desc. You can sort offers by one of (id, title, cr, epc)",
 											"disabled": true
 										}
 									]
@@ -995,6 +1007,146 @@
 								"description": "Import multiple conversions"
 							},
 							"response": []
+						},
+						{
+							"name": "Import multiple conversions (affiliate)",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "api-key",
+										"value": "{{affiliate_api_key}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/4.0/affiliate/conversions/import",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"4.0",
+										"affiliate",
+										"conversions",
+										"import"
+									]
+								},
+								"description": "Import multiple conversions (affiliate)",
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "list[0][offer]",
+											"value": "0",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "list[0][action_id]",
+											"value": "",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "list[0][click_id]",
+											"value": "",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "list[0][goal]",
+											"value": "0",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "list[0][ip]",
+											"value": "",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "list[0][ua]",
+											"value": "",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "list[0][comment]",
+											"value": "",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "list[0][sum]",
+											"value": "0",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "list[0][status]",
+											"value": "confirmed",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "list[0][created_at]",
+											"value": "",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "list[0][custom_field_1]",
+											"value": "",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "list[0][custom_field_2]",
+											"value": "",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "list[0][custom_field_3]",
+											"value": "",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "list[0][custom_field_4]",
+											"value": "",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "list[0][custom_field_5]",
+											"value": "",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "list[0][custom_field_6]",
+											"value": "",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "list[0][custom_field_7]",
+											"value": "",
+											"type": "text",
+											"description": "REQUIRED List of conversions to import"
+										},
+										{
+											"key": "send_advertiser_postbacks",
+											"value": "0",
+											"type": "text",
+											"description": "If 1 conversion advertiser postback will be sent",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
 						}
 					],
 					"description": "Conversions managing"
@@ -1326,6 +1478,44 @@
 						"description": "Change partner api key"
 					},
 					"response": []
+				},
+				{
+					"name": "Product feed items",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.1/product-feed/{{product_feed_id}}/items",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.1",
+								"product-feed",
+								"{{product_feed_id}}",
+								"items"
+							],
+							"query": [
+								{
+									"key": "affiliate_id",
+									"value": "",
+									"description": "Affiliate ID"
+								},
+								{
+									"key": "offer_id",
+									"value": "",
+									"description": "Offer ID"
+								}
+							]
+						},
+						"description": "Product feed items"
+					},
+					"response": []
 				}
 			],
 			"auth": {
@@ -1361,6 +1551,174 @@
 							""
 						]
 					}
+				}
+			]
+		},
+		{
+			"name": "Advertiser Methods",
+			"item": [
+				{
+					"name": "Advertiser Registration",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/3.1/advertiser/registration",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.1",
+								"advertiser",
+								"registration"
+							]
+						},
+						"description": "Advertiser Registration",
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED Name of the advertiser"
+								},
+								{
+									"key": "email",
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED Advertiser's email address"
+								},
+								{
+									"key": "password",
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED Account password"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Advertiser Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/3.1/advertiser/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.1",
+								"advertiser",
+								"login"
+							]
+						},
+						"description": "Advertiser Login",
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED Advertiser's email address"
+								},
+								{
+									"key": "password",
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED Account password"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Advertiser Offers List",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.1/advertiser/offers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.1",
+								"advertiser",
+								"offers"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search by offer name",
+									"disabled": true
+								},
+								{
+									"key": "country",
+									"value": "",
+									"description": "Targeting countries in ISO 3166-1 format. Values IT, BR, AM, RO, etc",
+									"disabled": true
+								},
+								{
+									"key": "offer_id",
+									"value": "",
+									"description": "Search by offer ID",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page of offers",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "100",
+									"description": "Number of offers per page",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get Advertiser Offers List"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Advertiser Offer",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.1/advertiser/offers/{{advertiser_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.1",
+								"advertiser",
+								"offers",
+								"{{advertiser_id}}"
+							]
+						},
+						"description": "Get Advertiser Offer"
+					},
+					"response": []
 				}
 			]
 		},
@@ -2498,6 +2856,48 @@
 						"description": "Affiliate postbacks list"
 					},
 					"response": []
+				},
+				{
+					"name": "Check affiliate login credentials",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{affiliate_api_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.1/partner/auth",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.1",
+								"partner",
+								"auth"
+							]
+						},
+						"description": "Check affiliate login credentials",
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED Email affiliate"
+								},
+								{
+									"key": "password",
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED Password affiliate"
+								}
+							]
+						}
+					},
+					"response": []
 				}
 			],
 			"description": "Affiliate managing (admin methods)",
@@ -2534,6 +2934,660 @@
 							""
 						]
 					}
+				}
+			]
+		},
+		{
+			"name": "Advertiser managing (admin methods)",
+			"item": [
+				{
+					"name": "Get advertiser",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.0/admin/advertiser/{{advertiser_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.0",
+								"admin",
+								"advertiser",
+								"{{advertiser_id}}"
+							]
+						},
+						"description": "Get advertiser"
+					},
+					"response": []
+				},
+				{
+					"name": "Edit advertiser",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.0/admin/advertiser/{{advertiser_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.0",
+								"admin",
+								"advertiser",
+								"{{advertiser_id}}"
+							]
+						},
+						"description": "Edit advertiser",
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "",
+									"type": "text",
+									"description": "Company name",
+									"disabled": true
+								},
+								{
+									"key": "contact",
+									"value": "",
+									"type": "text",
+									"description": "Contact person name",
+									"disabled": true
+								},
+								{
+									"key": "skype",
+									"value": "",
+									"type": "text",
+									"description": "IM/Skype",
+									"disabled": true
+								},
+								{
+									"key": "manager",
+									"value": "",
+									"type": "text",
+									"description": "Manager ID",
+									"disabled": true
+								},
+								{
+									"key": "url",
+									"value": "",
+									"type": "text",
+									"description": "Site Url",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "",
+									"type": "text",
+									"description": "Email",
+									"disabled": true
+								},
+								{
+									"key": "password",
+									"value": "",
+									"type": "text",
+									"description": "Password: 8 or up to 30 characters with at least one uppercase, at least one lowercase, at least one numeric digit, at least one of the allowed special characters listed: _-!@*.$%?&#/|\\~<>^{}[]():;",
+									"disabled": true
+								},
+								{
+									"key": "allowed_ip",
+									"value": "",
+									"type": "text",
+									"description": "Allowed IP. Example: 127.0.0.1 127.0.1.1-127.0.2.1",
+									"disabled": true
+								},
+								{
+									"key": "note",
+									"value": "",
+									"type": "text",
+									"description": "Note",
+									"disabled": true
+								},
+								{
+									"key": "address_1",
+									"value": "",
+									"type": "text",
+									"description": "Main address string",
+									"disabled": true
+								},
+								{
+									"key": "address_2",
+									"value": "",
+									"type": "text",
+									"description": "Additional address",
+									"disabled": true
+								},
+								{
+									"key": "city",
+									"value": "",
+									"type": "text",
+									"description": "City name",
+									"disabled": true
+								},
+								{
+									"key": "country",
+									"value": "",
+									"type": "text",
+									"description": "Country ISO name",
+									"disabled": true
+								},
+								{
+									"key": "zip_code",
+									"value": "",
+									"type": "text",
+									"description": "Zip code",
+									"disabled": true
+								},
+								{
+									"key": "vat_code",
+									"value": "",
+									"type": "text",
+									"description": "Vat code",
+									"disabled": true
+								},
+								{
+									"key": "sub_account_1",
+									"value": "",
+									"type": "text",
+									"description": "Sub1 list, separated by commas",
+									"disabled": true
+								},
+								{
+									"key": "sub_account_2",
+									"value": "",
+									"type": "text",
+									"description": "Sub2 list, separated by commas",
+									"disabled": true
+								},
+								{
+									"key": "sub_account_1_except",
+									"value": "0",
+									"type": "text",
+									"description": "Except Sub1 list",
+									"disabled": true
+								},
+								{
+									"key": "sub_account_2_except",
+									"value": "0",
+									"type": "text",
+									"description": "Except Sub2 list",
+									"disabled": true
+								},
+								{
+									"key": "consider_personal_targeting_only",
+									"value": "true",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "tags[0]",
+									"value": "tag1",
+									"type": "text",
+									"description": "An array of tags (All the previous tags will be overwritten by new ones)",
+									"disabled": true
+								},
+								{
+									"key": "tags[1]",
+									"value": "tag2",
+									"type": "text",
+									"description": "An array of tags (All the previous tags will be overwritten by new ones)",
+									"disabled": true
+								},
+								{
+									"key": "sign_clicks_integration",
+									"value": "no_sign",
+									"type": "text",
+									"description": "Click Signature Service",
+									"disabled": true
+								},
+								{
+									"key": "hash_password",
+									"value": "",
+									"type": "text",
+									"description": "Secure postback code",
+									"disabled": true
+								},
+								{
+									"key": "skad_network_id[0]",
+									"value": "string",
+									"type": "text",
+									"description": "SkadNetwork ID. For multiple IDs, use `skad_network_id[1]`, `skad_network_id[2]`, etc. (All the IDs will be overwritten by new ones)",
+									"disabled": true
+								},
+								{
+									"key": "disabled_choice_postback_status",
+									"value": "false",
+									"type": "text",
+									"description": "Forbid the affiliates from changing the postback status (for all the offers of this advertiser): true or false",
+									"disabled": true
+								},
+								{
+									"key": "affiliates_enabled[0]",
+									"value": "0",
+									"type": "text",
+									"description": "An array of Affiliate IDs",
+									"disabled": true
+								},
+								{
+									"key": "affiliates_disabled[0]",
+									"value": "0",
+									"type": "text",
+									"description": "An array of Affiliate IDs",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Advertisers list",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.0/admin/advertisers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.0",
+								"admin",
+								"advertisers"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "",
+									"description": "Page of entities",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "100",
+									"description": "Limit of entities (max 500)",
+									"disabled": true
+								},
+								{
+									"key": "order",
+									"value": "id",
+									"description": "Sort by field",
+									"disabled": true
+								},
+								{
+									"key": "orderType",
+									"value": "asc",
+									"description": "Sorting order",
+									"disabled": true
+								},
+								{
+									"key": "updated_at",
+									"value": "",
+									"description": "Get advertisers that have been updated from this date (format YYYY-MM-DD)",
+									"disabled": true
+								},
+								{
+									"key": "with_offers",
+									"value": "1",
+									"description": "Show advertisers with offers",
+									"disabled": true
+								},
+								{
+									"key": "id[]",
+									"value": "",
+									"description": "Filter by advertiser ID",
+									"disabled": true
+								},
+								{
+									"key": "name",
+									"value": "",
+									"description": "Filter by advertiser name",
+									"disabled": true
+								},
+								{
+									"key": "tags[]",
+									"value": "",
+									"description": "Filter by tags",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Advertisers list"
+					},
+					"response": []
+				},
+				{
+					"name": "Add advertiser",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.0/admin/advertiser",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.0",
+								"admin",
+								"advertiser"
+							]
+						},
+						"description": "Add advertiser",
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED Company name"
+								},
+								{
+									"key": "contact",
+									"value": "",
+									"type": "text",
+									"description": "Contact person name",
+									"disabled": true
+								},
+								{
+									"key": "skype",
+									"value": "",
+									"type": "text",
+									"description": "IM/Skype",
+									"disabled": true
+								},
+								{
+									"key": "manager",
+									"value": "",
+									"type": "text",
+									"description": "Manager ID",
+									"disabled": true
+								},
+								{
+									"key": "url",
+									"value": "",
+									"type": "text",
+									"description": "Site Url",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "",
+									"type": "text",
+									"description": "Email",
+									"disabled": true
+								},
+								{
+									"key": "password",
+									"value": "",
+									"type": "text",
+									"description": "Password: 8 or up to 30 characters with at least one uppercase, at least one lowercase, at least one numeric digit, at least one of the allowed special characters listed: _-!@*.$%?&#/|\\~<>^{}[]():;",
+									"disabled": true
+								},
+								{
+									"key": "allowed_ip",
+									"value": "",
+									"type": "text",
+									"description": "Allowed IP. Example: 127.0.0.1 127.0.1.1-127.0.2.1",
+									"disabled": true
+								},
+								{
+									"key": "address_1",
+									"value": "",
+									"type": "text",
+									"description": "Main address string",
+									"disabled": true
+								},
+								{
+									"key": "address_2",
+									"value": "",
+									"type": "text",
+									"description": "Additional address",
+									"disabled": true
+								},
+								{
+									"key": "city",
+									"value": "",
+									"type": "text",
+									"description": "City name",
+									"disabled": true
+								},
+								{
+									"key": "country",
+									"value": "",
+									"type": "text",
+									"description": "Country ISO name",
+									"disabled": true
+								},
+								{
+									"key": "zip_code",
+									"value": "",
+									"type": "text",
+									"description": "Zip code",
+									"disabled": true
+								},
+								{
+									"key": "vat_code",
+									"value": "",
+									"type": "text",
+									"description": "Vat code",
+									"disabled": true
+								},
+								{
+									"key": "sub_account_1",
+									"value": "",
+									"type": "text",
+									"description": "Allowed sub1 values (only letters(a-z), numbers(0-9) and these symbols ,._-{}+=/:~)",
+									"disabled": true
+								},
+								{
+									"key": "sub_account_2",
+									"value": "",
+									"type": "text",
+									"description": "Allowed sub2 values (only letters(a-z), numbers(0-9) and these symbols ,._-{}+=/:~)",
+									"disabled": true
+								},
+								{
+									"key": "sub_account_1_except",
+									"value": "0",
+									"type": "text",
+									"description": "Block sub1 values",
+									"disabled": true
+								},
+								{
+									"key": "sub_account_2_except",
+									"value": "0",
+									"type": "text",
+									"description": "Block sub2 values",
+									"disabled": true
+								},
+								{
+									"key": "consider_personal_targeting_only",
+									"value": "true",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "tags[0]",
+									"value": "",
+									"type": "text",
+									"description": "An array of advertiser's tags",
+									"disabled": true
+								},
+								{
+									"key": "hash_password",
+									"value": "",
+									"type": "text",
+									"description": "Secure postback code",
+									"disabled": true
+								},
+								{
+									"key": "skad_network_id[0]",
+									"value": "string",
+									"type": "text",
+									"description": "SkadNetwork ID. For multiple IDs, use `skad_network_id[1]`, `skad_network_id[2]`, etc. (All the IDs will be overwritten by new ones)",
+									"disabled": true
+								},
+								{
+									"key": "disabled_choice_postback_status",
+									"value": "false",
+									"type": "text",
+									"description": "Forbid the affiliates from changing the postback status (for all the offers of this advertiser): true or false",
+									"disabled": true
+								},
+								{
+									"key": "affiliates_enabled[0]",
+									"value": "0",
+									"type": "text",
+									"description": "An array of Affiliate IDs",
+									"disabled": true
+								},
+								{
+									"key": "affiliates_disabled[0]",
+									"value": "0",
+									"type": "text",
+									"description": "An array of Affiliate IDs",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Send password to advertiser",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.0/admin/advertiser/{{advertiser_id}}/sendpass",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.0",
+								"admin",
+								"advertiser",
+								"{{advertiser_id}}",
+								"sendpass"
+							]
+						},
+						"description": "Send password to advertiser"
+					},
+					"response": []
+				},
+				{
+					"name": "Advertisers enable affiliate",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.0/admin/advertiser/enable-affiliate",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.0",
+								"admin",
+								"advertiser",
+								"enable-affiliate"
+							]
+						},
+						"description": "Advertisers enable affiliate",
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "advertisers_id[0]",
+									"value": "string",
+									"type": "text",
+									"description": "REQUIRED Advertiser ID array"
+								},
+								{
+									"key": "pid",
+									"value": "0",
+									"type": "text",
+									"description": "REQUIRED affiliate ID"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Advertisers disable affiliate",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.0/admin/advertiser/disable-affiliate",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.0",
+								"admin",
+								"advertiser",
+								"disable-affiliate"
+							]
+						},
+						"description": "Advertisers disable affiliate",
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "advertisers_id[0]",
+									"value": "string",
+									"type": "text",
+									"description": "REQUIRED Advertiser ID array"
+								},
+								{
+									"key": "pid",
+									"value": "0",
+									"type": "text",
+									"description": "REQUIRED affiliate ID"
+								}
+							]
+						}
+					},
+					"response": []
 				}
 			]
 		},
@@ -3014,6 +4068,166 @@
 			]
 		},
 		{
+			"name": "Ad costs (admin methods)",
+			"item": [
+				{
+					"name": "Get Ad Costs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.1/adcosts",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.1",
+								"adcosts"
+							],
+							"query": [
+								{
+									"key": "offer_id",
+									"value": "",
+									"description": "Offer ID"
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "page with results",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "100",
+									"description": "results per page",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get Ad Costs"
+					},
+					"response": []
+				},
+				{
+					"name": "Create or Update Ad Costs",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.1/adcosts",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.1",
+								"adcosts"
+							]
+						},
+						"description": "Create or Update Ad Costs",
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "offer_id",
+									"value": "0",
+									"type": "text",
+									"description": "REQUIRED Offer ID"
+								},
+								{
+									"key": "affiliate_id",
+									"value": "0",
+									"type": "text",
+									"description": "REQUIRED Affiliate ID"
+								},
+								{
+									"key": "date",
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED Date (format YYYY-MM-DD)"
+								},
+								{
+									"key": "sub8",
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED Sub8"
+								},
+								{
+									"key": "costs",
+									"value": "0",
+									"type": "text",
+									"description": "REQUIRED Costs"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Ad Costs",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.1/adcosts",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.1",
+								"adcosts"
+							]
+						},
+						"description": "Delete Ad Costs",
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "offer_id",
+									"value": "0",
+									"type": "text",
+									"description": "REQUIRED Offer ID"
+								},
+								{
+									"key": "affiliate_id",
+									"value": "0",
+									"type": "text",
+									"description": "REQUIRED Affiliate ID"
+								},
+								{
+									"key": "date",
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED Date (format YYYY-MM-DD)"
+								},
+								{
+									"key": "sub8",
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED Sub8"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
 			"name": "Billing Api",
 			"item": [
 				{
@@ -3088,6 +4302,30 @@
 									"value": null,
 									"description": "Filter by payment accounts",
 									"disabled": true
+								},
+								{
+									"key": "update_from_date",
+									"value": "",
+									"description": "The updated date from (format YYYY-MM-DD)",
+									"disabled": true
+								},
+								{
+									"key": "update_to_date",
+									"value": "",
+									"description": "The updated date to (format YYYY-MM-DD)",
+									"disabled": true
+								},
+								{
+									"key": "update_from_hour",
+									"value": "",
+									"description": "The updated from hour (between 0 to 23)",
+									"disabled": true
+								},
+								{
+									"key": "update_to_hour",
+									"value": "",
+									"description": "The updated to hour (between 0 to 23)",
+									"disabled": true
 								}
 							]
 						}
@@ -3138,56 +4376,6 @@
 									"value": "1",
 									"description": "REQUIRED Currency Id (/3.0/admin/currency?extended=1) Integer",
 									"type": "text"
-								},
-								{
-									"key": "note",
-									"value": "",
-									"description": "Note for payment invoice",
-									"type": "text",
-									"disabled": true
-								}
-							]
-						},
-						"url": {
-							"raw": "{{baseUrl}}/3.1/payments/create-for-affiliate",
-							"host": [
-								"{{baseUrl}}"
-							],
-							"path": [
-								"3.1",
-								"payments",
-								"create-for-affiliate"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Generate payment invoices for affiliates",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "formdata",
-							"formdata": [
-								{
-									"key": "date",
-									"value": "2023-02-02",
-									"description": "REQUIRED To generation day (format YYYY-MM-DD)",
-									"type": "text"
-								},
-								{
-									"key": "aid",
-									"value": "2",
-									"description": "Affiliate Id",
-									"type": "text"
-								},
-								{
-									"key": "exclude_aids[]",
-									"value": "",
-									"description": "Array[integer]\t\tExclude affiliate ids",
-									"type": "text",
-									"disabled": true
 								},
 								{
 									"key": "note",
@@ -3357,23 +4545,195 @@
 							"mode": "formdata",
 							"formdata": [
 								{
-									"key": "ids[]",
-									"value": "1",
-									"description": "REQUIRED Payment invoice id",
-									"type": "text"
+									"key": "ids[0]",
+									"value": "2",
+									"type": "text",
+									"description": "REQUIRED Payment invoice ids"
+								},
+								{
+									"key": "ids[1]",
+									"value": "3",
+									"type": "text",
+									"description": "REQUIRED Payment invoice ids"
 								}
 							]
 						},
 						"url": {
-							"raw": "{{baseUrl}}/3.1/payments/delete/{{payment_id}}",
+							"raw": "{{baseUrl}}/3.1/payments/bulk-delete",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
 								"3.1",
 								"payments",
-								"delete",
-								"{{payment_id}}"
+								"bulk-delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate payment invoices for affiliates",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.1/payments/generate",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.1",
+								"payments",
+								"generate"
+							]
+						},
+						"description": "Generate payment invoices for affiliates",
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "date",
+									"value": "",
+									"type": "text",
+									"description": "To generation day (format YYYY-MM-DD)",
+									"disabled": true
+								},
+								{
+									"key": "date_from",
+									"value": "",
+									"type": "text",
+									"description": "From generation day (format YYYY-MM-DD)",
+									"disabled": true
+								},
+								{
+									"key": "date_to",
+									"value": "",
+									"type": "text",
+									"description": "To generation day (format YYYY-MM-DD)",
+									"disabled": true
+								},
+								{
+									"key": "aid",
+									"value": "0",
+									"type": "text",
+									"description": "Affiliate Id",
+									"disabled": true
+								},
+								{
+									"key": "note",
+									"value": "",
+									"type": "text",
+									"description": "Note for payment invoice",
+									"disabled": true
+								},
+								{
+									"key": "exclude_aids[0]",
+									"value": "0",
+									"type": "text",
+									"description": "Exclude affiliate ids",
+									"disabled": true
+								},
+								{
+									"key": "include_aids[0]",
+									"value": "0",
+									"type": "text",
+									"description": "Include affiliate ids",
+									"disabled": true
+								},
+								{
+									"key": "by_last_unpaid_conversion",
+									"value": "false",
+									"type": "text",
+									"description": "To start generation from the first unpaid conversion",
+									"disabled": true
+								},
+								{
+									"key": "by_last_invoice",
+									"value": "false",
+									"type": "text",
+									"description": "To start generation from the last invoice date",
+									"disabled": true
+								},
+								{
+									"key": "offer_ids[0]",
+									"value": "0",
+									"type": "text",
+									"description": "Offer Id",
+									"disabled": true
+								},
+								{
+									"key": "advertiser_ids[0]",
+									"value": "62164a9a5a8b7e788f752f13",
+									"type": "text",
+									"description": "Advertiser Id",
+									"disabled": true
+								},
+								{
+									"key": "currencies[0]",
+									"value": "USD",
+									"type": "text",
+									"description": "Currency code",
+									"disabled": true
+								},
+								{
+									"key": "countries[0]",
+									"value": "USA",
+									"type": "text",
+									"description": "Country code",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete conversions from invoice",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.1/payments/{{payment_id}}/conversions/delete",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.1",
+								"payments",
+								"{{payment_id}}",
+								"conversions",
+								"delete"
+							]
+						},
+						"description": "Delete conversions from invoice",
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "conversion_ids[0]",
+									"value": "",
+									"type": "text",
+									"description": "Array of conversion IDs to delete. Required if offer_ids is not present.",
+									"disabled": true
+								},
+								{
+									"key": "offer_ids[0]",
+									"value": "0",
+									"type": "text",
+									"description": "Array of offer IDs to delete all their conversions from the invoice. Required if conversion_ids is not present.",
+									"disabled": true
+								}
 							]
 						}
 					},
@@ -3887,6 +5247,196 @@
 						"description": "Import multiple conversions"
 					},
 					"response": []
+				},
+				{
+					"name": "Edit conversions by advertiser",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.0/admin/conversion/edit-by-advertiser",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.0",
+								"admin",
+								"conversion",
+								"edit-by-advertiser"
+							]
+						},
+						"description": "Edit conversions by advertiser",
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "ids[0]",
+									"value": "59359e1d7e28feb7568b456a",
+									"type": "text",
+									"description": "REQUIRED Conversion IDs (max 2000)"
+								},
+								{
+									"key": "advertiser_id",
+									"value": "56cc49dc3b7d9b89058b45f0",
+									"type": "text",
+									"description": "REQUIRED Advertiser ID. All specified conversions must belong to this advertiser."
+								},
+								{
+									"key": "status",
+									"value": "confirmed",
+									"type": "text",
+									"description": "Conversion status",
+									"disabled": true
+								},
+								{
+									"key": "currency",
+									"value": "USD",
+									"type": "text",
+									"description": "Currency code (example usd)",
+									"disabled": true
+								},
+								{
+									"key": "payouts",
+									"value": "0",
+									"type": "text",
+									"description": "Payouts amount",
+									"disabled": true
+								},
+								{
+									"key": "revenue",
+									"value": "0",
+									"type": "text",
+									"description": "Revenue amount",
+									"disabled": true
+								},
+								{
+									"key": "comment",
+									"value": "",
+									"type": "text",
+									"description": "Text comment",
+									"disabled": true
+								},
+								{
+									"key": "sum",
+									"value": "0",
+									"type": "text",
+									"description": "Sum amount",
+									"disabled": true
+								},
+								{
+									"key": "custom_field_1",
+									"value": "",
+									"type": "text",
+									"description": "Custom field 1",
+									"disabled": true
+								},
+								{
+									"key": "custom_field_2",
+									"value": "",
+									"type": "text",
+									"description": "Custom field 2",
+									"disabled": true
+								},
+								{
+									"key": "custom_field_3",
+									"value": "",
+									"type": "text",
+									"description": "Custom field 3",
+									"disabled": true
+								},
+								{
+									"key": "custom_field_4",
+									"value": "",
+									"type": "text",
+									"description": "Custom field 4",
+									"disabled": true
+								},
+								{
+									"key": "custom_field_5",
+									"value": "",
+									"type": "text",
+									"description": "Custom field 5",
+									"disabled": true
+								},
+								{
+									"key": "custom_field_6",
+									"value": "",
+									"type": "text",
+									"description": "Custom field 6",
+									"disabled": true
+								},
+								{
+									"key": "custom_field_7",
+									"value": "",
+									"type": "text",
+									"description": "Custom field 7",
+									"disabled": true
+								},
+								{
+									"key": "custom_field_8",
+									"value": "",
+									"type": "text",
+									"description": "Custom field 8",
+									"disabled": true
+								},
+								{
+									"key": "custom_field_9",
+									"value": "",
+									"type": "text",
+									"description": "Custom field 9",
+									"disabled": true
+								},
+								{
+									"key": "custom_field_10",
+									"value": "",
+									"type": "text",
+									"description": "Custom field 10",
+									"disabled": true
+								},
+								{
+									"key": "custom_field_11",
+									"value": "",
+									"type": "text",
+									"description": "Custom field 11",
+									"disabled": true
+								},
+								{
+									"key": "custom_field_12",
+									"value": "",
+									"type": "text",
+									"description": "Custom field 12",
+									"disabled": true
+								},
+								{
+									"key": "custom_field_13",
+									"value": "",
+									"type": "text",
+									"description": "Custom field 13",
+									"disabled": true
+								},
+								{
+									"key": "custom_field_14",
+									"value": "",
+									"type": "text",
+									"description": "Custom field 14",
+									"disabled": true
+								},
+								{
+									"key": "custom_field_15",
+									"value": "",
+									"type": "text",
+									"description": "Custom field 15",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
 				}
 			],
 			"description": "Conversions managing"
@@ -4044,6 +5594,12 @@
 									"key": "additional_fields",
 									"value": "",
 									"description": "ONLY FOR ADMIN Sample: additional_fields=enabled_affiliates",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "{\"sort[id]\":\"asc\"}",
+									"description": "Sort offers. Sample sort[id]=asc, sort[title]=desc. You can sort offers by one of (id, title, cr, epc, is_top, created, revenue, daily_cap, total_cap)",
 									"disabled": true
 								}
 							]
@@ -8042,7 +9598,7 @@
 						"disableBodyPruning": true
 					},
 					"request": {
-						"method": "GET",
+						"method": "POST",
 						"header": [],
 						"body": {
 							"mode": "formdata",
@@ -8050,51 +9606,52 @@
 								{
 									"key": "promocodes[0][type]",
 									"value": "manual",
-									"description": "REQUIRED Available: manual",
-									"type": "text"
+									"type": "text",
+									"description": "REQUIRED Promocode type"
 								},
 								{
 									"key": "promocodes[0][code]",
-									"value": "PROMO",
-									"description": "REQUIRED",
-									"type": "text"
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED Promocode"
 								},
 								{
 									"key": "promocodes[0][offer_id]",
-									"value": "{{offer_id}}",
-									"description": "REQUIRED",
-									"type": "text"
+									"value": "0",
+									"type": "text",
+									"description": "REQUIRED Offer ID"
 								},
 								{
 									"key": "promocodes[0][affiliate_id]",
-									"value": "{{affiliate_id}}",
-									"description": "REQUIRED",
-									"type": "text"
+									"value": "0",
+									"type": "text",
+									"description": "REQUIRED Affiliate ID"
 								},
 								{
 									"key": "promocodes[0][description]",
-									"value": "description",
-									"description": "Max length: 130",
+									"value": "",
 									"type": "text",
+									"description": "Description",
 									"disabled": true
 								},
 								{
 									"key": "promocodes[0][usage_limit]",
-									"value": "1246",
+									"value": "0",
 									"type": "text",
+									"description": "Usage limit",
 									"disabled": true
 								},
 								{
 									"key": "promocodes[0][date_from]",
-									"value": "2002-10-02T10:00:00-05:00",
-									"description": "REQUIRED format RFC3339",
-									"type": "text"
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED Date from (RFC3339 format)"
 								},
 								{
 									"key": "promocodes[0][date_to]",
-									"value": "2002-10-02T10:00:00-05:00",
-									"description": "REQUIRED format RFC3339",
-									"type": "text"
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED Date to (RFC3339 format)"
 								}
 							]
 						},
@@ -8111,6 +9668,100 @@
 							]
 						},
 						"description": "Remove creative from offer"
+					},
+					"response": []
+				},
+				{
+					"name": "Generate tracking link",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.0/admin/offer/{{offer_id}}/tracking-link",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.0",
+								"admin",
+								"offer",
+								"{{offer_id}}",
+								"tracking-link"
+							]
+						},
+						"description": "Generate tracking link",
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "affiliate_id",
+									"value": "0",
+									"type": "text",
+									"description": "REQUIRED Affiliate ID"
+								},
+								{
+									"key": "sub1",
+									"value": "",
+									"type": "text",
+									"description": "Sub parameter 1",
+									"disabled": true
+								},
+								{
+									"key": "sub2",
+									"value": "",
+									"type": "text",
+									"description": "Sub parameter 2",
+									"disabled": true
+								},
+								{
+									"key": "sub3",
+									"value": "",
+									"type": "text",
+									"description": "Sub parameter 3",
+									"disabled": true
+								},
+								{
+									"key": "sub4",
+									"value": "",
+									"type": "text",
+									"description": "Sub parameter 4",
+									"disabled": true
+								},
+								{
+									"key": "sub5",
+									"value": "",
+									"type": "text",
+									"description": "Sub parameter 5",
+									"disabled": true
+								},
+								{
+									"key": "sub6",
+									"value": "",
+									"type": "text",
+									"description": "Sub parameter 6",
+									"disabled": true
+								},
+								{
+									"key": "sub7",
+									"value": "",
+									"type": "text",
+									"description": "Sub parameter 7",
+									"disabled": true
+								},
+								{
+									"key": "sub8",
+									"value": "",
+									"type": "text",
+									"description": "Sub parameter 8",
+									"disabled": true
+								}
+							]
+						}
 					},
 					"response": []
 				}
@@ -8281,6 +9932,12 @@
 									"key": "code[]",
 									"value": null,
 									"description": "Array[integer]\t\tFilter cities by id"
+								},
+								{
+									"key": "q",
+									"value": "",
+									"description": "Search query",
+									"disabled": true
 								}
 							]
 						},
@@ -8496,6 +10153,30 @@
 							]
 						},
 						"description": "OS versions list"
+					},
+					"response": []
+				},
+				{
+					"name": "Goals list",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.0/goals",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.0",
+								"goals"
+							]
+						},
+						"description": "Goals list"
 					},
 					"response": []
 				}
@@ -10159,6 +11840,24 @@
 											"key": "limit",
 											"value": "20",
 											"disabled": true
+										},
+										{
+											"key": "sub6",
+											"value": "",
+											"description": "Sub6 parameter",
+											"disabled": true
+										},
+										{
+											"key": "sub7",
+											"value": "",
+											"description": "Sub7 parameter",
+											"disabled": true
+										},
+										{
+											"key": "sub8",
+											"value": "",
+											"description": "Sub8 parameter",
+											"disabled": true
 										}
 									]
 								},
@@ -10410,6 +12109,12 @@
 									"key": "fields[]",
 									"value": "clicks",
 									"description": "Array[string] Available: clicks, hosts, earnings, income, noincome, payouts, conversions, cr, affiliate_epc, ratio, epc, trafficback. Available extra fields if allow impressions: ctr, views,ecpm\n",
+									"disabled": true
+								},
+								{
+									"key": "filter[payment_status]",
+									"value": "opened",
+									"description": "Conversion payment status",
 									"disabled": true
 								}
 							]
@@ -10713,6 +12418,48 @@
 								{
 									"key": "comment",
 									"value": null,
+									"disabled": true
+								},
+								{
+									"key": "update_to_date",
+									"value": "",
+									"description": "ONLY FOR ADMIN - End date of last update",
+									"disabled": true
+								},
+								{
+									"key": "update_to_hour",
+									"value": "",
+									"description": "ONLY FOR ADMIN - End hour of last update. Available only when update_from_date and update_to_date filters are used",
+									"disabled": true
+								},
+								{
+									"key": "goal_id",
+									"value": "",
+									"description": "Goal ID collection",
+									"disabled": true
+								},
+								{
+									"key": "payouts_from",
+									"value": "",
+									"description": "Payout for affiliate must be greater than this value",
+									"disabled": true
+								},
+								{
+									"key": "payouts_to",
+									"value": "",
+									"description": "Payout for affiliate must be less than this value",
+									"disabled": true
+								},
+								{
+									"key": "revenue_from",
+									"value": "",
+									"description": "ONLY FOR ADMIN - Revenue must be greater than this value",
+									"disabled": true
+								},
+								{
+									"key": "revenue_to",
+									"value": "",
+									"description": "ONLY FOR ADMIN - Revenue must be less than this value",
 									"disabled": true
 								}
 							]
@@ -11212,6 +12959,12 @@
 									"key": "orderType",
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
+									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers IDs",
 									"disabled": true
 								}
 							]
@@ -12401,6 +14154,12 @@
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
 									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers ID's",
+									"disabled": true
 								}
 							]
 						},
@@ -12606,6 +14365,12 @@
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
 									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers ID's",
+									"disabled": true
 								}
 							]
 						}
@@ -12810,6 +14575,12 @@
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
 									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers ID's",
+									"disabled": true
 								}
 							]
 						}
@@ -13007,6 +14778,12 @@
 									"key": "orderType",
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
+									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers ID's",
 									"disabled": true
 								}
 							]
@@ -13207,6 +14984,12 @@
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
 									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers ID's",
+									"disabled": true
 								}
 							]
 						},
@@ -13405,6 +15188,12 @@
 									"key": "orderType",
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
+									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers ID's",
 									"disabled": true
 								}
 							]
@@ -13605,6 +15394,12 @@
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
 									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers ID's",
+									"disabled": true
 								}
 							]
 						},
@@ -13803,6 +15598,12 @@
 									"key": "orderType",
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
+									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers ID's",
 									"disabled": true
 								}
 							]
@@ -14003,6 +15804,12 @@
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
 									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers ID's",
+									"disabled": true
 								}
 							]
 						},
@@ -14201,6 +16008,12 @@
 									"key": "orderType",
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
+									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers ID's",
 									"disabled": true
 								}
 							]
@@ -14401,6 +16214,12 @@
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
 									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers ID's",
+									"disabled": true
 								}
 							]
 						},
@@ -14599,6 +16418,12 @@
 									"key": "orderType",
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
+									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers ID's",
 									"disabled": true
 								}
 							]
@@ -14799,6 +16624,12 @@
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
 									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers ID's",
+									"disabled": true
 								}
 							]
 						},
@@ -14997,6 +16828,12 @@
 									"key": "orderType",
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
+									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers ID's",
 									"disabled": true
 								}
 							]
@@ -15197,6 +17034,72 @@
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
 									"disabled": true
+								},
+								{
+									"key": "date_from",
+									"value": "31-05-2017",
+									"description": "Date from",
+									"disabled": true
+								},
+								{
+									"key": "date_to",
+									"value": "31-05-2017",
+									"description": "Date to",
+									"disabled": true
+								},
+								{
+									"key": "pid",
+									"value": "",
+									"description": "Partner ID",
+									"disabled": true
+								},
+								{
+									"key": "pids",
+									"value": "",
+									"description": "List of partner IDs",
+									"disabled": true
+								},
+								{
+									"key": "ref",
+									"value": "",
+									"description": "Referral partner ID",
+									"disabled": true
+								},
+								{
+									"key": "refs",
+									"value": "",
+									"description": "List of referral partner IDs",
+									"disabled": true
+								},
+								{
+									"key": "is_paid",
+									"value": "0",
+									"description": "Status (0 => payouts, 1 => paid, 2 => pending)",
+									"disabled": true
+								},
+								{
+									"key": "payment_statuses",
+									"value": "",
+									"description": "List of is_paid values",
+									"disabled": true
+								},
+								{
+									"key": "status",
+									"value": "0",
+									"description": "Active (0 => no, 1 => yes)",
+									"disabled": true
+								},
+								{
+									"key": "currency",
+									"value": "",
+									"description": "ID currency",
+									"disabled": true
+								},
+								{
+									"key": "currencies",
+									"value": "",
+									"description": "List of currency IDs",
+									"disabled": true
 								}
 							]
 						},
@@ -15395,6 +17298,48 @@
 									"key": "orderType",
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
+									"disabled": true
+								},
+								{
+									"key": "date_from",
+									"value": "01-04-2017",
+									"description": "Date from",
+									"disabled": true
+								},
+								{
+									"key": "date_to",
+									"value": "01-07-2017",
+									"description": "Date to",
+									"disabled": true
+								},
+								{
+									"key": "offer",
+									"value": "",
+									"description": "Offer IDs",
+									"disabled": true
+								},
+								{
+									"key": "partner",
+									"value": "",
+									"description": "Partner IDs",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search parameter",
+									"disabled": true
+								},
+								{
+									"key": "click_id",
+									"value": "",
+									"description": "Click ID",
+									"disabled": true
+								},
+								{
+									"key": "goal",
+									"value": "",
+									"description": "Goal",
 									"disabled": true
 								}
 							]
@@ -15595,6 +17540,48 @@
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
 									"disabled": true
+								},
+								{
+									"key": "date_from",
+									"value": "2017-11-25",
+									"description": "Date from",
+									"disabled": true
+								},
+								{
+									"key": "date_to",
+									"value": "2017-11-28",
+									"description": "Date to",
+									"disabled": true
+								},
+								{
+									"key": "offer",
+									"value": "",
+									"description": "Offers ID's",
+									"disabled": true
+								},
+								{
+									"key": "partner",
+									"value": "",
+									"description": "Partners ID's",
+									"disabled": true
+								},
+								{
+									"key": "goal",
+									"value": "",
+									"description": "Goal",
+									"disabled": true
+								},
+								{
+									"key": "status",
+									"value": "",
+									"description": "Status",
+									"disabled": true
+								},
+								{
+									"key": "http_code",
+									"value": "",
+									"description": "Http code",
+									"disabled": true
 								}
 							]
 						},
@@ -15793,6 +17780,12 @@
 									"key": "orderType",
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
+									"disabled": true
+								},
+								{
+									"key": "offer_id",
+									"value": "",
+									"description": "Offers ID's",
 									"disabled": true
 								}
 							]
@@ -16192,6 +18185,42 @@
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
 									"disabled": true
+								},
+								{
+									"key": "date_from",
+									"value": "2018-10-16",
+									"description": "Date from",
+									"disabled": true
+								},
+								{
+									"key": "date_to",
+									"value": "2018-10-19",
+									"description": "Date to",
+									"disabled": true
+								},
+								{
+									"key": "offer_id",
+									"value": "",
+									"description": "Offer ID",
+									"disabled": true
+								},
+								{
+									"key": "base_event",
+									"value": "",
+									"description": "Name based goal",
+									"disabled": true
+								},
+								{
+									"key": "events",
+									"value": "",
+									"description": "Events (comma separated)",
+									"disabled": true
+								},
+								{
+									"key": "affiliate_id",
+									"value": "",
+									"description": "Affiliates filter",
+									"disabled": true
 								}
 							]
 						},
@@ -16391,6 +18420,36 @@
 									"value": "desc",
 									"description": "Default: asc \nAvailable: asc, desc",
 									"disabled": true
+								},
+								{
+									"key": "date_from",
+									"value": "2019-11-16",
+									"description": "Date from",
+									"disabled": true
+								},
+								{
+									"key": "date_to",
+									"value": "2019-11-18",
+									"description": "Date to",
+									"disabled": true
+								},
+								{
+									"key": "offer_id",
+									"value": "",
+									"description": "An offer id",
+									"disabled": true
+								},
+								{
+									"key": "goal",
+									"value": "",
+									"description": "Name based goal",
+									"disabled": true
+								},
+								{
+									"key": "affiliate_ids",
+									"value": "70,71",
+									"description": "Affiliates filter. Comma separated int values",
+									"disabled": true
 								}
 							]
 						},
@@ -16556,6 +18615,12 @@
 								{
 									"key": "filter[offer_tag]",
 									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers ID's",
 									"disabled": true
 								}
 							]
@@ -16723,6 +18788,12 @@
 									"key": "filter[offer_tag]",
 									"value": "",
 									"disabled": true
+								},
+								{
+									"key": "filter[advertiser_manager_id]",
+									"value": "",
+									"description": "Advertiser managers ID's",
+									"disabled": true
 								}
 							]
 						},
@@ -16795,6 +18866,36 @@
 								{
 									"key": "currency",
 									"value": null,
+									"disabled": true
+								},
+								{
+									"key": "timezone",
+									"value": "",
+									"description": "Timezone name. Example Europe/Berlin",
+									"disabled": true
+								},
+								{
+									"key": "pids",
+									"value": "",
+									"description": "List of partner IDs",
+									"disabled": true
+								},
+								{
+									"key": "refs",
+									"value": "",
+									"description": "List of referral partner IDs",
+									"disabled": true
+								},
+								{
+									"key": "payment_statuses",
+									"value": "",
+									"description": "List of is_paid values",
+									"disabled": true
+								},
+								{
+									"key": "currencies",
+									"value": "",
+									"description": "List of currency IDs",
 									"disabled": true
 								}
 							]
@@ -16883,6 +18984,12 @@
 								{
 									"key": "timezone",
 									"value": "Europe/Berlin"
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search parameter",
+									"disabled": true
 								}
 							]
 						},
@@ -16964,6 +19071,156 @@
 							]
 						},
 						"description": "By partner postback"
+					},
+					"response": []
+				},
+				{
+					"name": "Stats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.0/appsflyer_stats/getbyslice",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.0",
+								"appsflyer_stats",
+								"getbyslice"
+							],
+							"query": [
+								{
+									"key": "slice",
+									"value": "",
+									"description": "Search by slices"
+								},
+								{
+									"key": "filter[date_from]",
+									"value": "",
+									"description": "Filter by date from"
+								},
+								{
+									"key": "filter[date_to]",
+									"value": "",
+									"description": "Filter by date to"
+								},
+								{
+									"key": "filter[app_id]",
+									"value": "",
+									"description": "Filter by app_id",
+									"disabled": true
+								},
+								{
+									"key": "filter[event_name]",
+									"value": "",
+									"description": "Filter by event_name",
+									"disabled": true
+								},
+								{
+									"key": "filter[country_code]",
+									"value": "",
+									"description": "Filter by country_code",
+									"disabled": true
+								},
+								{
+									"key": "filter[city_id]",
+									"value": "",
+									"description": "Filter by city_id",
+									"disabled": true
+								},
+								{
+									"key": "filter[os]",
+									"value": "",
+									"description": "Filter by os",
+									"disabled": true
+								},
+								{
+									"key": "filter[device_type]",
+									"value": "",
+									"description": "Filter by device_type",
+									"disabled": true
+								},
+								{
+									"key": "filter[isp]",
+									"value": "",
+									"description": "Filter by isp",
+									"disabled": true
+								},
+								{
+									"key": "filter[campaign_id]",
+									"value": "",
+									"description": "Filter by campaign_id from Appsflyer",
+									"disabled": true
+								},
+								{
+									"key": "filter[language]",
+									"value": "",
+									"description": "Filter by language",
+									"disabled": true
+								},
+								{
+									"key": "filter[sub1]",
+									"value": "",
+									"description": "Filter by sub1",
+									"disabled": true
+								},
+								{
+									"key": "filter[sub2]",
+									"value": "",
+									"description": "Filter by sub2",
+									"disabled": true
+								},
+								{
+									"key": "filter[sub3]",
+									"value": "",
+									"description": "Filter by sub3",
+									"disabled": true
+								},
+								{
+									"key": "filter[sub4]",
+									"value": "",
+									"description": "Filter by sub4",
+									"disabled": true
+								},
+								{
+									"key": "filter[sub5]",
+									"value": "",
+									"description": "Filter by sub5",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "",
+									"description": "Sort field",
+									"disabled": true
+								},
+								{
+									"key": "order",
+									"value": "asc",
+									"description": "Sort order",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "",
+									"description": "Page of results",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "",
+									"description": "Count results per page",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Stats"
 					},
 					"response": []
 				}
@@ -17538,6 +19795,290 @@
 				}
 			],
 			"description": "User managing (admin methods)"
+		},
+		{
+			"name": "Advertiser billing (admin methods)",
+			"item": [
+				{
+					"name": "Invoices list",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.0/admin/advertiser-invoices",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.0",
+								"admin",
+								"advertiser-invoices"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "",
+									"description": "Page of entities",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "100",
+									"description": "Limit of entities",
+									"disabled": true
+								},
+								{
+									"key": "status",
+									"value": "paid",
+									"description": "Status of invoice",
+									"disabled": true
+								},
+								{
+									"key": "start_date",
+									"value": "",
+									"description": "Start date of period",
+									"disabled": true
+								},
+								{
+									"key": "end_date",
+									"value": "",
+									"description": "End date of period",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Invoices list"
+					},
+					"response": []
+				},
+				{
+					"name": "Add invoice",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.0/admin/advertiser-invoice",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.0",
+								"admin",
+								"advertiser-invoice"
+							]
+						},
+						"description": "Add invoice",
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "supplier_id",
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED Advertiser Id"
+								},
+								{
+									"key": "start_date",
+									"value": "",
+									"type": "text",
+									"description": "Start date of invoice period",
+									"disabled": true
+								},
+								{
+									"key": "end_date",
+									"value": "",
+									"type": "text",
+									"description": "End date of invoice period",
+									"disabled": true
+								},
+								{
+									"key": "status",
+									"value": "paid",
+									"type": "text",
+									"description": "Invoice status",
+									"disabled": true
+								},
+								{
+									"key": "currency",
+									"value": "",
+									"type": "text",
+									"description": "REQUIRED One of the active currencies (RUB, USD, EUR etc)"
+								},
+								{
+									"key": "comment",
+									"value": "",
+									"type": "text",
+									"description": "Comment",
+									"disabled": true
+								},
+								{
+									"key": "detail[0][offer_id]",
+									"value": "0",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "detail[0][payout_type]",
+									"value": "RPA",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "detail[0][actions]",
+									"value": "0",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "detail[0][amount]",
+									"value": "0",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "detail[0][comment]",
+									"value": "",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Invoices view",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.0/admin/advertiser-invoice/{{invoice_number}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.0",
+								"admin",
+								"advertiser-invoice",
+								"{{invoice_number}}"
+							]
+						},
+						"description": "Invoices view"
+					},
+					"response": []
+				},
+				{
+					"name": "Edit invoice",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "api-key",
+								"value": "{{admin_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/3.0/admin/advertiser-invoice/{{invoice_number}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"3.0",
+								"admin",
+								"advertiser-invoice",
+								"{{invoice_number}}"
+							]
+						},
+						"description": "Edit invoice",
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "supplier_id",
+									"value": "",
+									"type": "text",
+									"description": "Advertiser Id",
+									"disabled": true
+								},
+								{
+									"key": "start_date",
+									"value": "",
+									"type": "text",
+									"description": "Start date of invoice period",
+									"disabled": true
+								},
+								{
+									"key": "end_date",
+									"value": "",
+									"type": "text",
+									"description": "End date of invoice period",
+									"disabled": true
+								},
+								{
+									"key": "status",
+									"value": "paid",
+									"type": "text",
+									"description": "Invoice status",
+									"disabled": true
+								},
+								{
+									"key": "comment",
+									"value": "",
+									"type": "text",
+									"description": "Comment",
+									"disabled": true
+								},
+								{
+									"key": "detail[0][offer_id]",
+									"value": "0",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "detail[0][payout_type]",
+									"value": "RPA",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "detail[0][actions]",
+									"value": "0",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "detail[0][amount]",
+									"value": "0",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "detail[0][comment]",
+									"value": "",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
 		},
 		{
 			"name": "Create click",
